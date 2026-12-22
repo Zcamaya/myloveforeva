@@ -14,6 +14,8 @@
   <script>
     if (sessionStorage.getItem("gardenEntered") !== "true") {
       window.location.replace("signin.html");
+    } else {
+      sessionStorage.removeItem("gardenEntered");
     }
   </script>
   <div class="petal-field" aria-hidden="true"></div>
