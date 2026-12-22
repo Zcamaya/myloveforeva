@@ -194,8 +194,11 @@ h1 em, .finale h2 em { font-family:"Libre Baskerville", Georgia, serif; }
 .soulmate-page,
 .signin-page { margin:0; overflow:hidden; }
 .signin-page .entrance { position:fixed; inset:0; z-index:100; background:rgba(47,58,49,.72); backdrop-filter:blur(14px); display:grid; place-items:center; padding:24px; overflow-y:auto; }
-.signin-page .entrance-card { margin:auto; max-height:calc(100vh - 48px); overflow-y:auto; }
-.signin-page .entrance-question { background:#f7f5ed; position:relative; z-index:2; }
+.signin-page .entrance-card { margin:auto; max-height:calc(100vh - 48px); overflow-y:auto; padding:34px 50px; }
+.signin-page .entrance-card h2 { font-size:52px; margin:10px 0 12px; }
+.signin-page .cat-signin-photo { height:120px; width:min(240px,70vw); margin-top:12px; }
+.signin-page .entrance-question { background:#f7f5ed; position:relative; z-index:2; margin-top:18px; padding-top:16px; }
+.signin-page .entrance-card > p:not(.eyebrow) { margin:8px 0; line-height:1.45; }
 .drawing-wrap {
   width:100%;
   border:1px solid var(--line);
