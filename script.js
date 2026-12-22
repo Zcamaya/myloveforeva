@@ -201,11 +201,13 @@ updateCountdown();
 setInterval(updateCountdown, 60000);
 
 const epalTaunts = [
-  "Epal mo? Sorry, I only accept Epal from the most beautiful girl.",
-  "Tabi Epal: please move closer. The rule says I get cuddles.",
-  "Official Epal notice: Evangie is required to smile now.",
-  "Epal radar detected... and unfortunately it's adorable.",
-  "Counterattack: Evangie is still the prettiest Epal in the room."
+  "TABI NGA DYAN EPAL",
+  "OH ANO EPAL",
+  "TAYO KANA",
+  "OH ANO YON EPAL",
+  "IHH~PAL MOO",
+  "I LOVE YOU NA SAYO",
+  "IKAW LANG ASAWA KO EPAL"
 ];
 let epalTauntIndex = -1;
 document.querySelector("#epalTaunt").addEventListener("click", () => {
