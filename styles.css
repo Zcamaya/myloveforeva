@@ -17,6 +17,52 @@ body {
   font-family: "DM Sans", sans-serif;
 }
 
+h1, h2, h3,
+.garden-game h2,
+.love-meter h2,
+.surprise-heading h2,
+.extras-heading h2,
+.extra-card h3,
+.surprise-box strong,
+.baby-letter h2,
+.baby-letter-body,
+.card-message,
+.letter,
+.finale h2 {
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+
+h1, h2, h3 { letter-spacing: -.025em; }
+h1 em, .finale h2 em { font-family:"Libre Baskerville", Georgia, serif; }
+
+.petal-result,
+.epal-result,
+.baby-letter-signature,
+.surprise-result,
+.meter-result,
+.choice-result,
+.cabinet-status {
+  font-family:"DM Sans", sans-serif !important;
+  font-size:18px;
+  line-height:1.45;
+  letter-spacing:.01em;
+}
+
+.baby-letter-body { font-size:21px; line-height:1.65; }
+.baby-letter-body p { margin-bottom:26px; }
+.baby-letter-signature { font-size:20px; font-weight:600; }
+
+.surprise-heading > p:last-child,
+.surprise-box small,
+.secret-cover strong,
+.main-epal-result,
+.game-status,
+.petal-result,
+.epal-result { color:#465044; }
+
+.surprise-box small { font-size:16px; }
+.surprise-box strong { font-size:34px; }
+
 .entrance { position:fixed; inset:0; z-index:100; background:rgba(47,58,49,.72); backdrop-filter:blur(14px); display:grid; place-items:center; padding:24px; transition:.7s; }
 .entrance.dismissed { opacity:0; visibility:hidden; }
 .entrance[hidden] { display:none; }
@@ -965,4 +1011,23 @@ footer { height:90px; padding:0 clamp(24px,7vw,110px); display:flex; align-items
   .stored-letter { width: 58px; height: 55px; font-size: 6px; }
   .search-beam { top: 195px; }
   .baby-letter { padding: 38px 28px; }
+}
+
+/* Final readable-font overrides: later legacy rules must not restore delicate display fonts. */
+h1, h2, h3,
+h1 em, .finale h2 em,
+.garden-game h2, .love-meter h2,
+.surprise-heading h2, .surprise-box strong,
+.extras-heading h2, .extra-card h3,
+.timeline h3, .deck-copy h2, .reason-generator h2,
+.baby-letter h2, .baby-letter-body, .baby-letter-body p,
+.letter, .card-message, .secret-cover strong, .secret-message h2,
+.countdown-values strong, .anniversary-date {
+  font-family:"Libre Baskerville", Georgia, serif !important;
+}
+
+.baby-letter-body { font-size:21px !important; line-height:1.65 !important; }
+.petal-result, .epal-result, .surprise-result, .meter-result,
+.choice-result, .cabinet-status, .baby-letter-signature {
+  font-family:"DM Sans", sans-serif !important;
 }
