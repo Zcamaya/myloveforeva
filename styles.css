@@ -199,6 +199,19 @@ h1 em, .finale h2 em { font-family:"Libre Baskerville", Georgia, serif; }
 .signin-page .cat-signin-photo { height:120px; width:min(240px,70vw); margin-top:12px; }
 .signin-page .entrance-question { background:#f7f5ed; position:relative; z-index:2; margin-top:18px; padding-top:16px; }
 .signin-page .entrance-card > p:not(.eyebrow) { margin:8px 0; line-height:1.45; }
+.cat-name-question { display:block;font-family:"Libre Baskerville",Georgia,serif !important;font-size:24px !important;color:var(--ink);margin-bottom:4px; }
+.draw-answer-label { display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage-dark); }
+.signin-page .draw-instruction { margin:5px 0 10px !important; }
+.signin-page #nameCanvas { height:150px; }
+@media (max-height:800px) {
+  .signin-page .entrance-card { padding:22px 38px; max-height:calc(100vh - 20px); }
+  .signin-page .entrance-card h2 { font-size:42px; margin:5px 0 8px; }
+  .signin-page .cat-signin-photo { height:85px;width:190px;margin-top:8px; }
+  .signin-page .entrance-question { margin-top:10px;padding-top:10px; }
+  .signin-page #nameCanvas { height:120px; }
+  .signin-page .drawing-actions { margin-top:8px; }
+  .signin-page .drawing-actions button { padding:8px 14px; }
+}
 .drawing-wrap {
   width:100%;
   border:1px solid var(--line);
