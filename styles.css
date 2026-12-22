@@ -738,6 +738,8 @@ h1 em, .finale h2 em { font-weight: 500; color: var(--sage); }
 .petal-result,.epal-result { min-height:48px;font-family:"La Belle Aurore",cursive;font-size:20px;line-height:1.2; }
 .countdown-card label { display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-dark);margin-bottom:8px; }
 .countdown-card input { border:1px solid var(--line);background:white;padding:10px;font-family:inherit;color:var(--ink); }
+.anniversary-date { margin:-4px 0 18px;font-family:"Cormorant Garamond",serif;font-size:24px;color:var(--sage-dark); }
+.anniversary-date span { color:var(--blush); }
 .countdown-values { display:flex;justify-content:center;gap:10px;margin-top:24px; }
 .countdown-values span { width:82px;padding:12px 6px;background:#e9e7dc;border-radius:12px;display:flex;flex-direction:column; }
 .countdown-values strong { font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:400; }

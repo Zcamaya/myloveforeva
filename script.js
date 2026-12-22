@@ -182,26 +182,22 @@ document.querySelectorAll(".petal-picker button").forEach((petal) => {
   });
 });
 
-const countdownDate = document.querySelector("#countdownDate");
 const countdownDays = document.querySelector("#countdownDays");
 const countdownHours = document.querySelector("#countdownHours");
 const countdownMinutes = document.querySelector("#countdownMinutes");
 
 function updateCountdown() {
-  if (!countdownDate.value) {
-    countdownDays.textContent = "--";
-    countdownHours.textContent = "--";
-    countdownMinutes.textContent = "--";
-    return;
+  const now = new Date();
+  let target = new Date(now.getFullYear(), 3, 20, 0, 0, 0);
+  if (target.getTime() <= now.getTime()) {
+    target = new Date(now.getFullYear() + 1, 3, 20, 0, 0, 0);
   }
-  const target = new Date(`${countdownDate.value}T00:00:00`);
   const diff = Math.max(0, target.getTime() - Date.now());
   countdownDays.textContent = String(Math.floor(diff / 86400000));
   countdownHours.textContent = String(Math.floor((diff % 86400000) / 3600000));
   countdownMinutes.textContent = String(Math.floor((diff % 3600000) / 60000));
 }
-countdownDate.addEventListener("change", updateCountdown);
-countdownDate.addEventListener("input", updateCountdown);
+updateCountdown();
 setInterval(updateCountdown, 60000);
 
 const epalTaunts = [
