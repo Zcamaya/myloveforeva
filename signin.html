@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garden Sign In</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="signin-page">
+  <script>sessionStorage.removeItem("gardenEntered");</script>
+  <main class="entrance sign-in">
+    <div class="entrance-card">
+      <p class="eyebrow">A private garden for Evangie</p>
+      <h2>Sign in to the garden.</h2>
+      <p>Only one person knows the answer.</p>
+      <img class="cat-signin-photo" src="assets/cat.jpg" alt="Our cat">
+      <div class="entrance-question">
+        <strong>Draw our cat's name</strong>
+        <p class="draw-instruction">Write or draw the name, then let the garden scan it.</p>
+        <div class="drawing-wrap">
+          <canvas id="nameCanvas" width="600" height="180" aria-label="Draw the cat's name"></canvas>
+        </div>
+        <div class="drawing-actions">
+          <button type="button" class="clear-drawing">Clear</button>
+          <button type="button" class="enter-button scan-drawing">Scan drawing</button>
+        </div>
+        <p class="gate-error" aria-live="polite"></p>
+      </div>
+    </div>
+  </main>
+  <script>
+    const canvas = document.querySelector("#nameCanvas");
+    const context = canvas.getContext("2d");
+    const clearButton = document.querySelector(".clear-drawing");
+    const scanButton = document.querySelector(".scan-drawing");
+    const error = document.querySelector(".gate-error");
+    let drawing = false;
+    let hasInk = false;
+
+    function clearCanvas() {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = "#2f3a31";
+    }
+
+    function canvasPoint(event) {
+      const rect = canvas.getBoundingClientRect();
+      const source = event.touches ? event.touches[0] : event;
+      return {
+        x: (source.clientX - rect.left) * (canvas.width / rect.width),
+        y: (source.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function startDrawing(event) {
+      event.preventDefault();
+      drawing = true;
+      hasInk = true;
+      const point = canvasPoint(event);
+      context.beginPath();
+      context.moveTo(point.x, point.y);
+    }
+
+    function continueDrawing(event) {
+      if (!drawing) return;
+      event.preventDefault();
+      const point = canvasPoint(event);
+      context.lineTo(point.x, point.y);
+      context.strokeStyle = "#596958";
+      context.lineWidth = 12;
+      context.lineCap = "round";
+      context.lineJoin = "round";
+      context.stroke();
+    }
+
+    function stopDrawing() { drawing = false; }
+
+    canvas.addEventListener("mousedown", startDrawing);
+    canvas.addEventListener("mousemove", continueDrawing);
+    window.addEventListener("mouseup", stopDrawing);
+    canvas.addEventListener("touchstart", startDrawing, { passive:false });
+    canvas.addEventListener("touchmove", continueDrawing, { passive:false });
+    canvas.addEventListener("touchend", stopDrawing);
+
+    clearButton.addEventListener("click", () => {
+      hasInk = false;
+      clearCanvas();
+      error.textContent = "";
+    });
+
+    function inkBounds() {
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let minX = canvas.width, minY = canvas.height, maxX = 0, maxY = 0;
+      for (let y = 0; y < canvas.height; y += 2) {
+        for (let x = 0; x < canvas.width; x += 2) {
+          const i = (y * canvas.width + x) * 4;
+          if (pixels[i] < 180 && pixels[i + 1] < 180 && pixels[i + 3] > 200) {
+            minX = Math.min(minX, x); minY = Math.min(minY, y);
+            maxX = Math.max(maxX, x); maxY = Math.max(maxY, y);
+          }
+        }
+      }
+      return { minX, minY, maxX, maxY };
+    }
+
+    scanButton.addEventListener("click", () => {
+      if (!hasInk) {
+        error.textContent = "Draw Bocchi first.";
+        return;
+      }
+      const bounds = inkBounds();
+      const width = bounds.maxX - bounds.minX;
+      const height = bounds.maxY - bounds.minY;
+      const broadEnough = width > 220 && height > 8;
+      if (broadEnough) {
+        scanButton.textContent = "Scanning...";
+        setTimeout(() => { window.location.href = "soulmate.html"; }, 650);
+        return;
+      }
+      error.textContent = "That drawing looks incomplete. Try drawing the name again.";
+      error.classList.remove("wrong");
+      void error.offsetWidth;
+      error.classList.add("wrong");
+    });
+
+    clearCanvas();
+  </script>
+</body>
+</html>

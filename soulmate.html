@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Soulmate</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="soulmate-page">
+  <main class="soulmate-transition showing" aria-live="polite">
+    <div class="soulmate-stars" aria-hidden="true">
+      <i>✦</i><i>♡</i><i>✿</i><i>✦</i><i>♡</i>
+    </div>
+    <div class="soulmate-copy">
+      <p>One answer. One certainty.</p>
+      <h2>Yes... you really are my soulmate.</h2>
+      <span>Opening our little garden ♡</span>
+    </div>
+  </main>
+  <script>
+    setTimeout(() => {
+      sessionStorage.setItem("gardenEntered", "true");
+      window.location.href = "index.html";
+    }, 3200);
+  </script>
+</body>
+</html>

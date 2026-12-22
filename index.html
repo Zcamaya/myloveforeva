@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f1e8">
+  <title>Our Little Garden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=DM+Sans:wght@400;500&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="petal-field" aria-hidden="true"></div>
+  <div class="epal-dialog closed" role="dialog" aria-modal="true" aria-labelledby="epal-title">
+    <div class="epal-dialog-card">
+      <p class="eyebrow">One tiny question inside the garden</p>
+      <h2 id="epal-title">Who is my most beautiful Epal in my life?</h2>
+      <div class="epal-dialog-buttons">
+        <button type="button" class="main-beautiful-epal">Evangie</button>
+        <button type="button" class="main-someone-else">Someone else</button>
+      </div>
+      <p class="main-epal-result" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="kiss-transition" aria-live="polite" hidden>
+    <p>Yes, you're absolutely right. Here's a little kiss.</p>
+    <div class="kiss-big" aria-hidden="true">💋</div>
+    <div class="kiss-particles" aria-hidden="true"></div>
+  </div>
+
+  <main>
+    <section class="hero" id="top">
+      <nav class="top-nav" aria-label="Main navigation">
+        <span>ZALDREX & EVANGIE'S LITTLE GARDEN</span>
+        <div class="nav-actions">
+          <button class="mood-toggle" type="button" aria-pressed="false" aria-label="Change garden mood">☾ Night garden</button>
+          <a href="#letter">Open the letter</a>
+        </div>
+      </nav>
+
+      <div class="hero-copy">
+        <p class="eyebrow">A tiny archive of Evangie, my chubbyjie & us</p>
+        <h1>Somewhere in this little garden,<br><em>you became my favorite place.</em></h1>
+        <p class="intro">Evangie, my first love and the most beautiful girl in the world — for all the ordinary days that became special simply because you were in them. Our call sign is Baby, and this garden is for you. And yes, “Epal,” “Epal mo,” and “Tabi Epal” are still our very important love language.</p>
+        <a class="text-link" href="#letter">Turn the page <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="hero-lily-bouquet" aria-label="Bouquet of lily of the valley" role="img">
+        <svg viewBox="70 35 390 395">
+          <g fill="none" stroke="#78866f" stroke-width="5" stroke-linecap="round">
+            <path d="M260 420 C239 330 208 238 178 96"/>
+            <path d="M260 420 C255 322 260 205 270 58"/>
+            <path d="M260 420 C281 324 318 224 350 92"/>
+            <path d="M260 420 C224 328 166 275 112 178"/>
+            <path d="M260 420 C300 329 365 275 416 185"/>
+          </g>
+          <g fill="#7e9475" stroke="#64785d" stroke-width="2">
+            <path d="M228 330 C176 307 153 264 169 235 C214 242 240 272 228 330Z"/>
+            <path d="M292 330 C349 304 371 260 354 232 C308 242 283 273 292 330Z"/>
+            <path d="M245 365 C195 364 163 342 163 310 C208 305 239 326 245 365Z"/>
+            <path d="M276 365 C329 363 360 340 358 308 C313 305 282 326 276 365Z"/>
+          </g>
+          <g fill="none" stroke="#78866f" stroke-width="3">
+            <path d="M178 96 C170 145 182 194 188 236"/>
+            <path d="M270 58 C265 120 270 178 274 225"/>
+            <path d="M350 92 C358 140 348 194 342 235"/>
+            <path d="M112 178 C116 215 132 245 142 274"/>
+            <path d="M416 185 C410 220 391 252 380 281"/>
+          </g>
+          <g fill="#fff" stroke="#dfe1d7" stroke-width="2">
+            <g transform="translate(178 96) rotate(-12)">
+              <ellipse cx="-2" cy="20" rx="17" ry="13"/><ellipse cx="4" cy="44" rx="18" ry="14"/>
+              <ellipse cx="-1" cy="69" rx="18" ry="14"/><ellipse cx="6" cy="94" rx="17" ry="13"/>
+              <ellipse cx="2" cy="118" rx="16" ry="13"/>
+            </g>
+            <g transform="translate(270 58)">
+              <ellipse cx="-2" cy="23" rx="18" ry="14"/><ellipse cx="3" cy="49" rx="19" ry="15"/>
+              <ellipse cx="-2" cy="76" rx="19" ry="15"/><ellipse cx="4" cy="104" rx="18" ry="14"/>
+              <ellipse cx="1" cy="131" rx="17" ry="13"/>
+            </g>
+            <g transform="translate(350 92) rotate(12)">
+              <ellipse cx="2" cy="21" rx="17" ry="13"/><ellipse cx="-4" cy="46" rx="18" ry="14"/>
+              <ellipse cx="2" cy="71" rx="18" ry="14"/><ellipse cx="-4" cy="96" rx="17" ry="13"/>
+              <ellipse cx="2" cy="120" rx="16" ry="13"/>
+            </g>
+            <g transform="translate(112 178) rotate(-34)">
+              <ellipse cx="1" cy="20" rx="15" ry="12"/><ellipse cx="7" cy="43" rx="16" ry="13"/>
+              <ellipse cx="11" cy="66" rx="16" ry="13"/><ellipse cx="14" cy="89" rx="15" ry="12"/>
+            </g>
+            <g transform="translate(416 185) rotate(32)">
+              <ellipse cx="-1" cy="20" rx="15" ry="12"/><ellipse cx="-7" cy="43" rx="16" ry="13"/>
+              <ellipse cx="-10" cy="66" rx="16" ry="13"/><ellipse cx="-13" cy="89" rx="15" ry="12"/>
+            </g>
+          </g>
+          <path d="M195 374 Q260 405 325 374 L297 430 L223 430Z" fill="#b7a188"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="garden-game" id="gardenGame">
+      <div>
+        <p class="eyebrow">A tiny game for Evangie</p>
+        <h2>Grow a garden of reasons.</h2>
+        <p>Find 5 Stargazer lilies and 5 lily of the valley among the garden.</p>
+      </div>
+      <div class="garden-find-bar" aria-label="Find targets">
+        <div><span class="find-icon stargazer-icon">✺</span><strong>Stargazer</strong><b class="stargazer-count">0/5</b></div>
+        <div><span class="find-icon valley-icon">❀</span><strong>Lily of the valley</strong><b class="valley-count">0/5</b></div>
+      </div>
+      <div class="garden-scene" aria-label="Garden flower finding game">
+        <div class="garden-sky"></div>
+        <div class="garden-hill hill-back"></div>
+        <div class="garden-hill hill-front"></div>
+        <div class="garden-trees" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="garden-path" aria-hidden="true"></div>
+
+        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:8%;--y:69%;">
+          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:18%;--y:58%;">
+          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:31%;--y:74%;">
+          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:43%;--y:55%;">
+          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:55%;--y:69%;">
+          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:68%;--y:58%;">
+          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:80%;--y:74%;">
+          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:91%;--y:61%;">
+          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:24%;--y:76%;">
+          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:73%;--y:79%;">
+          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
+        </button>
+
+        <div class="decorative-blooms" aria-hidden="true">
+          <i class="daisy d1"></i><i class="daisy d2"></i><i class="daisy d3"></i><i class="daisy d4"></i><i class="daisy d5"></i><i class="daisy d6"></i><i class="daisy d7"></i><i class="daisy d8"></i>
+          <i class="pink-bloom p1"></i><i class="pink-bloom p2"></i><i class="pink-bloom p3"></i><i class="pink-bloom p4"></i><i class="pink-bloom p5"></i><i class="pink-bloom p6"></i><i class="pink-bloom p7"></i>
+          <i class="lavender l1"></i><i class="lavender l2"></i><i class="lavender l3"></i><i class="lavender l4"></i><i class="lavender l5"></i><i class="lavender l6"></i>
+          <i class="wildflower w1"></i><i class="wildflower w2"></i><i class="wildflower w3"></i><i class="wildflower w4"></i><i class="wildflower w5"></i><i class="wildflower w6"></i><i class="wildflower w7"></i><i class="wildflower w8"></i><i class="wildflower w9"></i>
+        </div>
+        <div class="bouquet-message" aria-live="polite">
+          <p>Wait... I'll wrap a bouquet for you ♡</p>
+          <small>Gathering every Stargazer and lily of the valley we found...</small>
+        </div>
+      </div>
+      <p class="game-status" aria-live="polite">Stargazer 0/5 · Lily of the valley 0/5</p>
+    </section>
+
+    <div class="bouquet-popup" role="dialog" aria-modal="true" aria-labelledby="bouquetPopupTitle" hidden>
+      <div class="bouquet-popup-backdrop"></div>
+      <div class="bouquet-popup-card">
+        <button class="bouquet-popup-close" type="button" aria-label="Close bouquet">×</button>
+        <p class="bouquet-popup-kicker">A little bouquet, just for you</p>
+        <h2 id="bouquetPopupTitle">Found in our garden.</h2>
+        <div class="wrapped-bouquet" aria-label="Bouquet of Stargazer lilies and lily of the valley" role="img">
+          <svg viewBox="0 0 440 430">
+            <g fill="none" stroke="#687c62" stroke-width="6" stroke-linecap="round">
+              <path d="M220 380 C205 300 135 190 88 105"/>
+              <path d="M220 380 C218 285 190 185 178 82"/>
+              <path d="M220 380 C228 280 255 180 270 72"/>
+              <path d="M220 380 C232 290 315 195 350 118"/>
+              <path d="M220 380 C195 300 252 225 310 175"/>
+              <path d="M220 380 C215 310 150 245 118 205"/>
+            </g>
+            <g fill="#829678">
+              <ellipse cx="155" cy="275" rx="42" ry="14" transform="rotate(-32 155 275)"/>
+              <ellipse cx="282" cy="270" rx="44" ry="15" transform="rotate(31 282 270)"/>
+              <ellipse cx="175" cy="330" rx="38" ry="13" transform="rotate(-42 175 330)"/>
+              <ellipse cx="278" cy="330" rx="38" ry="13" transform="rotate(38 278 330)"/>
+            </g>
+            <g class="popup-stargazer" transform="translate(88 105) rotate(-18)">
+              <ellipse rx="23" ry="58" fill="#df7898" transform="rotate(-62)"/><ellipse rx="23" ry="58" fill="#ef9aaf" transform="rotate(-31)"/>
+              <ellipse rx="23" ry="58" fill="#dd668b" transform="rotate(0)"/><ellipse rx="23" ry="58" fill="#ef9aaf" transform="rotate(31)"/>
+              <ellipse rx="23" ry="58" fill="#dc6689" transform="rotate(62)"/><circle r="13" fill="#8d4d63"/><circle r="5" fill="#f5d264"/>
+            </g>
+            <g class="popup-stargazer" transform="translate(178 82)">
+              <ellipse rx="26" ry="65" fill="#e17799" transform="rotate(-62)"/><ellipse rx="26" ry="65" fill="#f0a4b5" transform="rotate(-31)"/>
+              <ellipse rx="26" ry="65" fill="#dc668a" transform="rotate(0)"/><ellipse rx="26" ry="65" fill="#f0a4b5" transform="rotate(31)"/>
+              <ellipse rx="26" ry="65" fill="#de6b8e" transform="rotate(62)"/><circle r="14" fill="#8d4d63"/><circle r="5" fill="#f5d264"/>
+            </g>
+            <g class="popup-stargazer" transform="translate(270 72) rotate(18)">
+              <ellipse rx="24" ry="60" fill="#df7898" transform="rotate(-62)"/><ellipse rx="24" ry="60" fill="#ef9aaf" transform="rotate(-31)"/>
+              <ellipse rx="24" ry="60" fill="#dc6689" transform="rotate(0)"/><ellipse rx="24" ry="60" fill="#ef9aaf" transform="rotate(31)"/>
+              <ellipse rx="24" ry="60" fill="#df7898" transform="rotate(62)"/><circle r="13" fill="#8d4d63"/><circle r="5" fill="#f5d264"/>
+            </g>
+            <g class="popup-valley" fill="#fffefa" stroke="#dddcd2" stroke-width="2">
+              <ellipse cx="118" cy="205" rx="13" ry="17"/><ellipse cx="133" cy="232" rx="13" ry="17"/>
+              <ellipse cx="148" cy="258" rx="13" ry="17"/><ellipse cx="163" cy="284" rx="13" ry="17"/>
+              <ellipse cx="310" cy="175" rx="13" ry="17"/><ellipse cx="324" cy="203" rx="13" ry="17"/>
+              <ellipse cx="338" cy="231" rx="13" ry="17"/><ellipse cx="350" cy="258" rx="13" ry="17"/>
+            </g>
+            <g fill="#fff9ed">
+              <circle cx="205" cy="205" r="42"/><circle cx="205" cy="163" r="20"/><circle cx="205" cy="247" r="20"/><circle cx="163" cy="205" r="20"/><circle cx="247" cy="205" r="20"/>
+              <circle cx="205" cy="205" r="16" fill="#dec15d"/>
+            </g>
+            <path d="M118 330 Q220 375 322 330 L300 430 L140 430Z" fill="#b99a78"/>
+            <path d="M140 430 Q220 390 300 430Z" fill="#d2b99a"/>
+            <path d="M220 342 C197 378 194 410 220 430 C246 410 243 378 220 342Z" fill="#a98b70"/>
+          </svg>
+        </div>
+        <p class="bouquet-popup-note">Every flower found was worth the little adventure. ♡</p>
+      </div>
+    </div>
+
+    <section class="surprise-room">
+      <div class="surprise-heading">
+        <p class="eyebrow">Three tiny mysteries</p>
+        <h2>Open a surprise, Evangie.</h2>
+        <p>Each one contains a little piece of my mind, and none of them is a chore.</p>
+      </div>
+      <div class="surprise-grid">
+        <button class="surprise-box" type="button" data-surprise="You are allowed to steal 100% of the blanket. I will still find an excuse to sit closer.">
+          <span class="box-number">No. 01</span>
+          <span class="gift">♡</span>
+          <strong>Open me</strong>
+          <small>A tiny promise</small>
+        </button>
+        <button class="surprise-box" type="button" data-surprise="Official notice: your smile has been selected as my favorite view, with or without a camera nearby.">
+          <span class="box-number">No. 02</span>
+          <span class="gift">✿</span>
+          <strong>Open me</strong>
+          <small>A suspicious compliment</small>
+        </button>
+        <button class="surprise-box" type="button" data-surprise="If my life were a photo album, I would keep adding pages after you left the frame.">
+          <span class="box-number">No. 03</span>
+          <span class="gift">✦</span>
+          <strong>Open me</strong>
+          <small>A secret in the garden</small>
+        </button>
+      </div>
+      <p class="surprise-result" aria-live="polite">Mystery boxes waiting patiently.</p>
+    </section>
+
+    <section class="secret-section">
+      <div class="secret-card">
+        <div class="secret-cover">
+          <span>Secret message</span>
+          <strong>Tap 5 times to reveal</strong>
+          <div class="reveal-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="secret-message">
+          <p>The secret is...</p>
+          <h2>Evangie, you are my favorite plot twist. ♡</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-cabinet-section">
+      <div class="section-heading">
+        <p>A letter I kept for you</p>
+        <h2>Find it in the cabinet.</h2>
+      </div>
+
+      <button class="cabinet-open-button" type="button" aria-controls="loveLetterCabinet" aria-expanded="false">Open the cabinet</button>
+
+      <div class="cabinet-stage" id="loveLetterCabinet">
+        <div class="cabinet-status" aria-live="polite">One cabinet. Many letters. One special one for Baby.</div>
+        <div class="cabinet" aria-hidden="true">
+          <div class="cabinet-top">
+            <span class="cabinet-door door-left"><i></i></span>
+            <span class="cabinet-door door-right"><i></i></span>
+          </div>
+          <div class="cabinet-shelves">
+            <div class="shelf">
+              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/1207b954-b492-4101-9032-51368ed52481.jpg" data-caption="A moment I keep close">♡</button>
+              <button class="stored-letter letter-cream cabinet-item" type="button" data-photo="assets/728a52a1-4860-43bd-b58e-dca01c988de4.jpg" data-caption="Our little café day">✿</button>
+              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/874b830c-a6b9-4ade-9727-0f13f8e956f4.jpg" data-caption="A favorite day together">BABY</button>
+            </div>
+            <div class="shelf">
+              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/2256113f-3c84-4f4d-bd06-94317ec2de36.jpg" data-caption="The sunset felt like us">LOVE</button>
+              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/53eda5cc-a608-4498-a764-acee1b1689d8.jpg" data-caption="One of our silly selfies">EPAL</button>
+              <button class="stored-letter target-letter" type="button">FOR EVANGELINE</button>
+            </div>
+            <div class="shelf">
+              <button class="stored-letter letter-cream cabinet-item" type="button" data-photo="assets/92f4882c-f432-4983-832d-0abfd520c3c9.jpg" data-caption="Evangeline, my little queen">CHUBBYJIE</button>
+              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/96c38f9b-8453-4ea9-9979-76c3e252d5fd.jpg" data-caption="Us being wonderfully unserious">1ST LOVE</button>
+              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/a6c670d8-cca1-4e93-ba26-a84dd404403f.jpg" data-caption="One more memory">♡</button>
+            </div>
+          </div>
+          <div class="cabinet-base"></div>
+        </div>
+        <div class="search-beam" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="cabinet-photo-modal" role="dialog" aria-modal="true" aria-labelledby="cabinetPhotoCaption" hidden>
+      <div class="cabinet-photo-backdrop"></div>
+      <figure>
+        <button class="cabinet-photo-close" type="button" aria-label="Close photo">×</button>
+        <img src="" alt="">
+        <figcaption id="cabinetPhotoCaption"></figcaption>
+      </figure>
+    </div>
+
+    <section class="letter-section" id="letter">
+      <div class="section-heading">
+        <p>01 / A note for you</p>
+        <h2>A letter, kept here.</h2>
+      </div>
+
+      <div class="letter-wrap">
+        <article class="letter">
+          <div class="letter-date">A little something for <span>Evangie, my favorite person</span></div>
+          <p>My dearest Evangie, my chubbyjie, my Baby,</p>
+          <p>I made this little corner of the internet because some feelings deserve more than an ordinary text in the middle of an ordinary day.</p>
+          <p>You have a suspicious talent for making me smile when I wasn't planning to. Ordinary moments feel softer with you in them — a walk, a quiet evening, even the errands that would otherwise be completely forgettable. We tease, call each other Epal, laugh our way through “Epal mo” and “Tabi Epal,” and somehow even the silly parts feel like home.</p>
+          <p>You are my first love, and to me you are the most beautiful girl in the world.</p>
+          <p>I hope this feels like a tiny pocket of us: warm, a little silly, and full of the moments I never want to lose.</p>
+          <p class="signed">Always, admiring you<br><span>♡</span></p>
+        </article>
+        <div class="pressed-flower" aria-hidden="true">
+          <span class="stem"></span>
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="scrapbook">
+      <div class="section-heading">
+        <p>02 / The scrapbook</p>
+        <h2>Little proof that we happened.</h2>
+      </div>
+
+      <div class="photo-grid">
+        <figure class="photo photo-one">
+          <div class="photo-placeholder">
+            <img src="assets/1207b954-b492-4101-9032-51368ed52481.jpg" alt="A favorite moment together">
+          </div>
+          <figcaption>a moment I keep close</figcaption>
+        </figure>
+        <figure class="photo photo-two">
+          <div class="photo-placeholder">
+            <img src="assets/728a52a1-4860-43bd-b58e-dca01c988de4.jpg" alt="A favorite café memory">
+          </div>
+          <figcaption>one of our little café days</figcaption>
+        </figure>
+        <figure class="photo photo-three">
+          <div class="photo-placeholder">
+            <img src="assets/874b830c-a6b9-4ade-9727-0f13f8e956f4.jpg" alt="A lovely day together">
+          </div>
+          <figcaption>unfairly cute, honestly</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="timeline-section">
+      <div class="section-heading">
+        <p>03 / Along the way</p>
+        <h2>The moments I keep.</h2>
+      </div>
+      <ol class="timeline">
+        <li><time>Once upon a time</time><div><h3>The hello</h3><p>The moment my first-love story quietly began.</p></div></li>
+        <li><time>A favorite chapter</time><div><h3>The day I knew</h3><p>When you stopped feeling like a person I met and started feeling like home.</p></div></li>
+        <li><time>Most recent</time><div><h3>All the little things</h3><p>The laughs, the stories, and everything we haven't made yet.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="compliment-deck">
+      <div class="deck-copy">
+        <p class="eyebrow">Draw a card for Evangie</p>
+        <h2>A small interruption of affection.</h2>
+        <p>No peeking. The cards have excellent taste.</p>
+        <button id="drawCard" type="button">Draw one for me ♡</button>
+      </div>
+      <div class="love-card" aria-live="polite">
+        <span class="card-number">01 / 08</span>
+        <div class="card-art" aria-hidden="true">❀</div>
+        <p class="card-message">I should warn you: you are occupying more than your fair share of my thoughts.</p>
+      </div>
+    </section>
+
+    <section class="reason-generator">
+      <div>
+        <p class="eyebrow">A tiny obsession generator</p>
+        <h2>Why I'm completely gone for you.</h2>
+      </div>
+      <div class="reason-machine">
+        <p id="generatedReason" aria-live="polite">Tap for today's official reason.</p>
+        <button id="generateReason" type="button">Give me one ♡</button>
+      </div>
+    </section>
+
+    <section class="coupon-section">
+      <div class="section-heading">
+        <p>05 / Because I am conveniently redeemable</p>
+        <h2>Love coupons.</h2>
+      </div>
+      <div class="coupon-grid">
+        <button class="coupon" type="button" data-coupon="Redeemed: one uninterrupted back massage.">
+          <span>VALID ANYTIME</span>
+          <strong>One uninterrupted back massage</strong>
+          <small>Tap to redeem</small>
+        </button>
+        <button class="coupon" type="button" data-coupon="Redeemed: dinner of Evangie's choice, no complaining.">
+          <span>NO EXPIRATION</span>
+          <strong>Dinner of your choice</strong>
+          <small>Tap to redeem</small>
+        </button>
+        <button class="coupon" type="button" data-coupon="Redeemed: Evangie wins this argument instantly.">
+          <span>LIMIT ONE USE</span>
+          <strong>Win any argument instantly</strong>
+          <small>Tap to redeem</small>
+        </button>
+      </div>
+      <p class="coupon-result" aria-live="polite">Choose carefully. My limited-time affection has no fine print.</p>
+    </section>
+
+    <section class="adore">
+      <div class="section-heading">
+        <p>04 / Just a few things</p>
+        <h2>What I adore about you.</h2>
+      </div>
+      <div class="reason-list">
+        <button class="reason" type="button"><span>01</span><div class="reason-copy"><strong>The way you laugh</strong><small>It has an excellent record of fixing otherwise ordinary moments.</small></div><i>+</i></button>
+        <button class="reason" type="button"><span>02</span><div class="reason-copy"><strong>How kind your heart is</strong><small>The gentleness you carry says more about you than you probably realize.</small></div><i>+</i></button>
+        <button class="reason" type="button"><span>03</span><div class="reason-copy"><strong>Your wonderfully strange stories</strong><small>Please never shorten them for the sake of time. I could listen for hours.</small></div><i>+</i></button>
+        <button class="reason" type="button"><span>04</span><div class="reason-copy"><strong>The way you make ordinary days feel golden</strong><small>Even a quiet afternoon becomes a memory with you in it.</small></div><i>+</i></button>
+      </div>
+    </section>
+
+    <section class="love-meter">
+      <p class="eyebrow">Official scientific-ish research</p>
+      <h2>How much do you make me smile?</h2>
+      <div class="meter-track" role="progressbar" aria-label="Smile meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="meter-fill"></div>
+        <span class="meter-heart">♡</span>
+      </div>
+      <button id="meterButton" type="button">Add 1 reason</button>
+      <p class="meter-result" aria-live="polite">Tap to start the very serious experiment.</p>
+    </section>
+
+    <section class="finale">
+      <div class="lily-bouquet" aria-label="Bouquet of lily of the valley" role="img">
+        <svg viewBox="0 0 520 430">
+          <g class="bouquet-stems" fill="none" stroke="#687b61" stroke-width="5" stroke-linecap="round">
+            <path d="M260 405 C235 310 205 218 182 82"/>
+            <path d="M260 405 C252 300 260 198 268 55"/>
+            <path d="M260 405 C278 305 315 210 346 84"/>
+            <path d="M260 405 C220 318 158 260 108 168"/>
+            <path d="M260 405 C300 318 368 263 418 177"/>
+            <path d="M260 405 C245 322 282 258 304 156"/>
+          </g>
+          <g class="bouquet-leaves" fill="#78906f" stroke="#5f7658" stroke-width="2">
+            <path d="M230 315 C178 290 157 251 170 225 C214 230 240 258 230 315Z"/>
+            <path d="M291 312 C349 286 369 247 356 220 C312 228 286 258 291 312Z"/>
+            <path d="M247 349 C199 349 167 330 164 300 C207 294 239 311 247 349Z"/>
+            <path d="M276 349 C328 348 360 327 360 298 C316 294 283 311 276 349Z"/>
+            <path d="M213 270 C168 243 151 210 169 185 C207 194 224 226 213 270Z"/>
+            <path d="M307 270 C356 242 371 208 352 184 C313 195 297 226 307 270Z"/>
+          </g>
+          <g class="lily-sprays">
+            <g transform="translate(182 82) rotate(-12)">
+              <path d="M0 0 C-8 54 5 104 7 145" fill="none" stroke="#687b61" stroke-width="3"/>
+              <g fill="#fffdf8" stroke="#dfe1d7" stroke-width="2">
+                <ellipse cx="-2" cy="25" rx="15" ry="12"/><ellipse cx="5" cy="48" rx="16" ry="13"/>
+                <ellipse cx="-1" cy="73" rx="17" ry="13"/><ellipse cx="8" cy="98" rx="16" ry="13"/>
+                <ellipse cx="3" cy="122" rx="15" ry="12"/>
+              </g>
+            </g>
+            <g transform="translate(268 55)">
+              <path d="M0 0 C-5 58 2 116 5 168" fill="none" stroke="#687b61" stroke-width="3"/>
+              <g fill="#fffdf8" stroke="#dfe1d7" stroke-width="2">
+                <ellipse cx="-2" cy="25" rx="16" ry="13"/><ellipse cx="2" cy="52" rx="17" ry="14"/>
+                <ellipse cx="-3" cy="80" rx="18" ry="14"/><ellipse cx="4" cy="109" rx="17" ry="14"/>
+                <ellipse cx="1" cy="138" rx="16" ry="13"/>
+              </g>
+            </g>
+            <g transform="translate(346 84) rotate(15)">
+              <path d="M0 0 C8 53 -2 105 1 145" fill="none" stroke="#687b61" stroke-width="3"/>
+              <g fill="#fffdf8" stroke="#dfe1d7" stroke-width="2">
+                <ellipse cx="2" cy="25" rx="15" ry="12"/><ellipse cx="-5" cy="49" rx="16" ry="13"/>
+                <ellipse cx="2" cy="74" rx="17" ry="13"/><ellipse cx="-4" cy="99" rx="16" ry="13"/>
+                <ellipse cx="2" cy="123" rx="15" ry="12"/>
+              </g>
+            </g>
+            <g transform="translate(108 168) rotate(-34)">
+              <path d="M0 0 C2 43 8 73 12 102" fill="none" stroke="#687b61" stroke-width="3"/>
+              <g fill="#fffdf8" stroke="#dfe1d7" stroke-width="2">
+                <ellipse cx="1" cy="20" rx="14" ry="11"/><ellipse cx="7" cy="43" rx="15" ry="12"/>
+                <ellipse cx="11" cy="66" rx="15" ry="12"/><ellipse cx="14" cy="88" rx="14" ry="11"/>
+              </g>
+            </g>
+            <g transform="translate(418 177) rotate(32)">
+              <path d="M0 0 C-2 43 -8 73 -11 103" fill="none" stroke="#687b61" stroke-width="3"/>
+              <g fill="#fffdf8" stroke="#dfe1d7" stroke-width="2">
+                <ellipse cx="-1" cy="20" rx="14" ry="11"/><ellipse cx="-7" cy="43" rx="15" ry="12"/>
+                <ellipse cx="-10" cy="66" rx="15" ry="12"/><ellipse cx="-13" cy="89" rx="14" ry="11"/>
+              </g>
+            </g>
+          </g>
+          <path d="M195 374 Q260 405 325 374 L296 430 L224 430Z" fill="#b7a188"/>
+          <path d="M224 405 Q260 430 296 405" fill="none" stroke="#d8c7ad" stroke-width="4"/>
+        </svg>
+      </div>
+      <p>And somehow, Evangie, my chubbyjie, my Baby...</p>
+      <h2>My favorite part of the story<br>is still <em>whatever comes next.</em></h2>
+      <button class="surprise-button" id="surpriseButton" type="button">Catch a little surprise for you ♡</button>
+    </section>
+  </main>
+
+  <div class="letter-modal" role="dialog" aria-modal="true" aria-labelledby="babyLetterTitle" hidden>
+    <div class="letter-modal-backdrop"></div>
+    <article class="baby-letter">
+      <button class="letter-close" type="button" aria-label="Close letter">×</button>
+      <p class="baby-letter-kicker">A letter found for Baby</p>
+      <h2 id="babyLetterTitle">Hello baby,</h2>
+      <div class="baby-letter-body">
+        <p>Una sa lahat, I love you so much—and hindi ko pagsasawaang sabihin 'yan kahit ilang beses pa tayong magtampuhan. Alam kong madalas tayong magkatampuhan, at minsan lumalala pa lalo na kapag nananahimik na lang ako dahil hindi ko agad alam paano ayusin nang hindi tayo nasasaktan pareho. Pero gusto ko lang talagang malaman mo, walang halong duda, na ikaw lang. Ikaw lang ang babaeng minahal ko noon, mahal ko ngayon, at pipiliin kong mahalin nang buong-buo sa mga darating pang taon.</p>
+        <p>Gusto kitang makasama araw-araw—hindi lang sa mga madaling araw, kundi pati sa mga pagod, magulo, at ordinaryong sandali. Gusto kong hawakan lagi ang kamay mo, maramdaman ka sa tabi ko, at yakapin ka nang mahigpit kapag pareho na tayong pagod sa mundo. Ikaw 'yung babaeng gusto kong pakasalan balang araw, 'yung uuwi ako sa'yo at alam kong dito na ako magtatagal.</p>
+        <p>Kahit na minsan—okay sige, madalas hehe—hindi kita maintindihan, at kahit may mga pagkakataon na pareho tayong sumusobra sa salita o sa emosyon, ikaw at ikaw pa rin ang inaalala ko. Kahit galit tayo o tahimik ang usapan, sa isip ko ikaw pa rin ang hinahanap ko.</p>
+        <p>Pasensya na, baby, kung napapaaway pa kita minsan at kung may mga bagay akong nagagawa o nasasabi na nakakasakit sa'yo. Hindi ko intensyon 'yon, at pinagsisihan ko agad. Sana hindi magsawa, at sana bati na tayo palagi ha? Kasi kahit anong mangyari, ikaw pa rin ang gusto kong lambingin sa dulo ng araw.</p>
+      </div>
+      <p class="baby-letter-signature">— Zaldrex</p>
+    </article>
+  </div>
+
+  <footer>
+    <span>made with a ridiculous amount of affection</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite">You just made me smile.</div>
+  <script src="script.js"></script>
+</body>
+</html>
