@@ -11,8 +11,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <script>
+    if (sessionStorage.getItem("gardenEntered") !== "true") {
+      window.location.replace("signin.html");
+    }
+  </script>
   <div class="petal-field" aria-hidden="true"></div>
-  <div class="epal-dialog closed" role="dialog" aria-modal="true" aria-labelledby="epal-title">
+  <div class="epal-dialog" role="dialog" aria-modal="true" aria-labelledby="epal-title">
     <div class="epal-dialog-card">
       <p class="eyebrow">One tiny question inside the garden</p>
       <h2 id="epal-title">Who is my most beautiful Epal in my life?</h2>
