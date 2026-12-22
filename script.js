@@ -175,6 +175,49 @@ document.querySelectorAll(".coupon").forEach((coupon) => {
   });
 });
 
+document.querySelectorAll(".petal-picker button").forEach((petal) => {
+  petal.addEventListener("click", () => {
+    document.querySelector(".petal-result").textContent = petal.dataset.reason;
+    burstAt(petal, "♡");
+  });
+});
+
+const countdownDate = document.querySelector("#countdownDate");
+const countdownDays = document.querySelector("#countdownDays");
+const countdownHours = document.querySelector("#countdownHours");
+const countdownMinutes = document.querySelector("#countdownMinutes");
+
+function updateCountdown() {
+  if (!countdownDate.value) {
+    countdownDays.textContent = "--";
+    countdownHours.textContent = "--";
+    countdownMinutes.textContent = "--";
+    return;
+  }
+  const target = new Date(`${countdownDate.value}T00:00:00`);
+  const diff = Math.max(0, target.getTime() - Date.now());
+  countdownDays.textContent = String(Math.floor(diff / 86400000));
+  countdownHours.textContent = String(Math.floor((diff % 86400000) / 3600000));
+  countdownMinutes.textContent = String(Math.floor((diff % 3600000) / 60000));
+}
+countdownDate.addEventListener("change", updateCountdown);
+countdownDate.addEventListener("input", updateCountdown);
+setInterval(updateCountdown, 60000);
+
+const epalTaunts = [
+  "Epal mo? Sorry, I only accept Epal from the most beautiful girl.",
+  "Tabi Epal: please move closer. The rule says I get cuddles.",
+  "Official Epal notice: Evangie is required to smile now.",
+  "Epal radar detected... and unfortunately it's adorable.",
+  "Counterattack: Evangie is still the prettiest Epal in the room."
+];
+let epalTauntIndex = -1;
+document.querySelector("#epalTaunt").addEventListener("click", () => {
+  epalTauntIndex = (epalTauntIndex + 1) % epalTaunts.length;
+  document.querySelector(".epal-result").textContent = epalTaunts[epalTauntIndex];
+  burstAt(document.querySelector("#epalTaunt"), "✿");
+});
+
 document.querySelectorAll(".surprise-box").forEach((box) => {
   box.addEventListener("click", () => {
     if (box.classList.contains("opened")) {
