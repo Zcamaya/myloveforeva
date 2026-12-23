@@ -1001,8 +1001,13 @@ footer { height:90px; padding:0 clamp(24px,7vw,110px); display:flex; align-items
 @media (max-width: 760px) {
   .hero { min-height:max(100svh, 620px); padding:22px 22px 42px; }
   .signin-page .entrance { padding:12px; }
-  .signin-page .entrance-card { max-height:calc(100vh - 24px); padding:28px 20px; }
-  .signin-page .cat-signin-photo { height:135px; }
+  .signin-page .entrance-card { width:100%; max-height:calc(100vh - 24px); padding:20px 14px; }
+  .signin-page .entrance-card h2 { font-size:40px; line-height:1; }
+  .signin-page .cat-signin-photo { width:min(210px,72vw); height:105px; object-fit:cover; }
+  .signin-page .entrance-question { margin-top:10px; padding-top:10px; }
+  .signin-page #nameCanvas { height:115px; }
+  .signin-page .drawing-actions { margin-top:10px; }
+  .signin-page .drawing-actions button { padding:9px 14px; }
   .hero-copy { width:min(100%, 620px); margin-top:clamp(82px, 13svh, 132px); }
   h1 { font-size:clamp(40px, 9.3vw, 55px); line-height:.98; }
   .botanical-hero { width:190px; right:-35px; opacity:.5; }
@@ -1022,10 +1027,10 @@ footer { height:90px; padding:0 clamp(24px,7vw,110px); display:flex; align-items
   .garden-find-bar div { min-width:0; width:48%; height:54px; grid-template-columns:34px 1fr auto; padding:5px 7px; }
   .garden-find-bar strong { font-size:15px; }
   .find-icon { width:32px;height:32px;font-size:21px; }
-  .garden-scene { height:clamp(360px, 112vw, 450px); }
-  .garden-plots { inset:23% 2% 0; gap:2px; }
+  .garden-scene { height:520px; border-width:5px; }
+  .garden-plots { inset:18% 1% 1%; gap:2px; }
   .garden-flower { min-height:48px; }
-  .garden-flower > svg { width:clamp(60px, 16vw, 88px); height:clamp(84px, 23vw, 112px); }
+  .garden-flower > svg { width:clamp(44px, 9vw, 64px); height:clamp(58px, 13vw, 82px); }
   .pot { width:57px; height:58px; }
   .pot::before { width:69px; left:-6px; }
   .pot .soil { width:57px; }
@@ -1059,6 +1064,13 @@ footer { height:90px; padding:0 clamp(24px,7vw,110px); display:flex; align-items
 
 @media (max-width: 420px) {
   .hero { min-height:max(100svh, 590px); }
+  .signin-page .entrance { padding:8px; }
+  .signin-page .entrance-card { max-height:calc(100vh - 16px); padding:16px 12px; }
+  .signin-page .entrance-card h2 { font-size:34px; margin:6px 0 8px; }
+  .signin-page .cat-signin-photo { height:92px; }
+  .signin-page .cat-name-question { font-size:20px !important; }
+  .signin-page .draw-instruction { font-size:12px; }
+  .signin-page #nameCanvas { height:105px; }
   .top-nav > span { max-width:100%; font-size:9px; }
   .nav-actions { width:100%; gap:8px 10px; }
   .nav-actions a, .mood-toggle { font-size:9px; }
@@ -1068,7 +1080,8 @@ footer { height:90px; padding:0 clamp(24px,7vw,110px); display:flex; align-items
   .garden-find-bar strong { font-size:12px; line-height:1.1; }
   .garden-find-bar b { font-size:9px; }
   .find-icon { width:27px; height:27px; font-size:18px; }
-  .garden-flower > svg { width:clamp(54px, 15vw, 68px); height:clamp(76px, 21vw, 92px); }
+  .garden-scene { height:500px; }
+  .garden-flower > svg { width:clamp(42px, 13vw, 54px); height:clamp(56px, 18vw, 72px); }
   .cabinet-stage { height:390px; }
   .cabinet { height:330px; }
   .cabinet-door { height:271px; }
