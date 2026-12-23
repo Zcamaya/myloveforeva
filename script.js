@@ -6,6 +6,49 @@ reasons.forEach((reason) => {
   });
 });
 
+const gardenPlots = document.querySelector(".garden-plots");
+const gardenFlowerTypes = [
+  ...Array(5).fill("stargazer"),
+  ...Array(5).fill("lily-valley"),
+  ...Array(5).fill("daisy"),
+  ...Array(4).fill("rose"),
+  ...Array(3).fill("tulip"),
+  ...Array(3).fill("sunflower")
+];
+for (let i = gardenFlowerTypes.length - 1; i > 0; i -= 1) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [gardenFlowerTypes[i], gardenFlowerTypes[j]] = [gardenFlowerTypes[j], gardenFlowerTypes[i]];
+}
+const flowerLabels = {
+  stargazer: "Stargazer lily",
+  "lily-valley": "lily of the valley",
+  daisy: "daisy",
+  rose: "rose",
+  tulip: "tulip",
+  sunflower: "sunflower"
+};
+const flowerArt = {
+  stargazer: `<svg viewBox="0 0 100 130" aria-hidden="true"><path class="plant-stem" d="M50 118C52 94 51 77 50 55"/><path class="plant-leaf" d="M49 95C22 86 18 70 21 63c21 0 34 12 31 30Z"/><path class="plant-leaf" d="M52 108c27-12 34-27 29-34-22 3-33 17-29 34Z"/><path class="plant-leaf" d="M49 85c-21-17-20-30-14-35 18 7 24 18 14 35Z"/><g class="stargazer-petals"><ellipse cx="50" cy="29" rx="10" ry="24"/><ellipse cx="50" cy="29" rx="10" ry="24" transform="rotate(60 50 42)"/><ellipse cx="50" cy="29" rx="10" ry="24" transform="rotate(120 50 42)"/><ellipse cx="50" cy="29" rx="10" ry="24" transform="rotate(180 50 42)"/><ellipse cx="50" cy="29" rx="10" ry="24" transform="rotate(240 50 42)"/><ellipse cx="50" cy="29" rx="10" ry="24" transform="rotate(300 50 42)"/><circle cx="50" cy="42" r="7" class="stargazer-center"/><circle cx="47" cy="40" r="1.2" class="stargazer-speck"/><circle cx="53" cy="39" r="1.2" class="stargazer-speck"/><circle cx="50" cy="46" r="1.2" class="stargazer-speck"/><circle cx="44" cy="43" r="1.2" class="stargazer-speck"/><circle cx="56" cy="44" r="1.2" class="stargazer-speck"/></g></svg>`,
+  "lily-valley": `<svg viewBox="0 0 100 130" aria-hidden="true"><path class="plant-leaf valley-leaf" d="M50 122C15 109 12 73 24 42c22 15 35 49 26 80Z"/><path class="plant-leaf valley-leaf" d="M51 122c3-39 24-71 46-78 1 34-11 66-46 78Z"/><path class="valley-stem" d="M52 122c1-42-10-72-26-91M50 122c6-42 8-67 8-95M51 122c15-34 27-50 39-61"/><g class="valley-bells"><path d="M25 33c-7 0-10 5-9 11l4 7c2 4 8 4 10 0l4-7c1-6-2-11-9-11Z"/><path d="M40 50c-7 0-10 5-9 11l4 7c2 4 8 4 10 0l4-7c1-6-2-11-9-11Z"/><path d="M57 34c-7 0-10 5-9 11l4 7c2 4 8 4 10 0l4-7c1-6-2-11-9-11Z"/><path d="M67 53c-7 0-10 5-9 11l4 7c2 4 8 4 10 0l4-7c1-6-2-11-9-11Z"/><path d="M82 48c-7 0-10 5-9 11l4 7c2 4 8 4 10 0l4-7c1-6-2-11-9-11Z"/></g></svg>`,
+  daisy: `<svg viewBox="0 0 100 130" aria-hidden="true"><path class="plant-stem" d="M50 120V47"/><path class="plant-leaf" d="M49 95c-20-15-30-12-33-7 10 17 22 22 33 7ZM51 109c21-16 30-13 33-8-10 17-22 22-33 8Z"/><g class="daisy-petals"><ellipse cx="50" cy="31" rx="7" ry="19"/><ellipse cx="50" cy="31" rx="7" ry="19" transform="rotate(45 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="19" transform="rotate(90 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="19" transform="rotate(135 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="19" transform="rotate(180 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="19" transform="rotate(225 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="19" transform="rotate(270 50 50)"/><ellipse cx="50" cy="31" rx="7" ry="19" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="10" class="daisy-center"/></g></svg>`,
+  rose: `<svg viewBox="0 0 100 130" aria-hidden="true"><path class="plant-stem" d="M50 120c2-26-1-45 0-62"/><path class="plant-leaf" d="M49 96c-22-17-31-12-33-7 10 18 23 22 33 7ZM51 109c22-17 31-12 33-7-10 18-23 22-33 7Z"/><path class="rose-petal" d="M50 17c-19 0-28 15-25 30 2 13 13 23 25 23 13 0 25-10 26-24 2-17-9-29-26-29Zm0 14c9 0 14 6 13 13-1 8-7 13-14 13-7 0-13-6-13-13s5-13 14-13Z"/><path class="rose-core" d="M50 35c-7 0-11 4-11 9 0 5 5 8 11 8 6 0 11-4 11-9 0-5-5-8-11-8Z"/></svg>`,
+  tulip: `<svg viewBox="0 0 100 130" aria-hidden="true"><path class="plant-stem" d="M50 121c2-31 0-52 0-70"/><path class="plant-leaf" d="M49 111C22 96 20 72 24 60c18 12 28 28 25 51ZM51 115c23-17 25-39 20-52-16 14-25 31-20 52Z"/><path class="tulip-head" d="M27 49c-2-14 3-25 11-31l12 15 12-16c9 7 14 18 11 32-2 15-12 23-23 23S29 64 27 49Z"/><path class="tulip-line" d="M50 31v32"/></svg>`,
+  sunflower: `<svg viewBox="0 0 100 130" aria-hidden="true"><path class="plant-stem" d="M50 121V52"/><path class="plant-leaf" d="M49 98c-23-17-31-12-34-7 11 19 23 24 34 7ZM51 109c23-17 31-12 34-7-11 19-23 24-34 7Z"/><g class="sunflower-petals"><ellipse cx="50" cy="29" rx="6" ry="22"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(30 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(60 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(90 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(120 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(150 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(210 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(240 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(270 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(300 50 50)"/><ellipse cx="50" cy="29" rx="6" ry="22" transform="rotate(330 50 50)"/><circle cx="50" cy="50" r="12" class="sunflower-center"/></g></svg>`
+};
+const flowerFragment = document.createDocumentFragment();
+gardenFlowerTypes.forEach((flower) => {
+  const button = document.createElement("button");
+  button.className = "garden-flower";
+  button.type = "button";
+  button.dataset.flower = flower;
+  button.setAttribute("aria-label", `Find ${flowerLabels[flower]}`);
+  button.setAttribute("aria-pressed", "false");
+  button.innerHTML = flowerArt[flower];
+  button.style.setProperty("--plant-tilt", `${Math.round(Math.random() * 16 - 8)}deg`);
+  button.style.setProperty("--plant-size", (0.86 + Math.random() * 0.2).toFixed(2));
+  flowerFragment.append(button);
+});
+gardenPlots.append(flowerFragment);
 const pots = document.querySelectorAll(".garden-flower");
 const gameStatus = document.querySelector(".game-status");
 const stargazerCount = document.querySelector(".stargazer-count");
@@ -13,47 +56,56 @@ const valleyCount = document.querySelector(".valley-count");
 const bouquetMessage = document.querySelector(".bouquet-message");
 const bouquetPopup = document.querySelector(".bouquet-popup");
 const found = { stargazer: 0, "lily-valley": 0 };
+let bouquetShown = false;
+
+function showDialog(dialog, focusTarget) {
+  dialog._returnFocus = document.activeElement;
+  dialog.hidden = false;
+  document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => focusTarget.focus());
+}
+
+function hideDialog(dialog) {
+  dialog.hidden = true;
+  document.body.style.overflow = "";
+  dialog._returnFocus?.focus();
+}
 
 pots.forEach((pot) => {
   pot.addEventListener("click", () => {
-    if (pot.classList.contains("grown")) {
-      pot.animate([
-        { transform: "rotate(0)" },
-        { transform: "rotate(-8deg)" },
-        { transform: "rotate(8deg)" },
-        { transform: "rotate(0)" }
-      ], { duration: 280 });
+    if (pot.getAttribute("aria-pressed") === "true") return;
+    const flower = pot.dataset.flower;
+    if (flower !== "stargazer" && flower !== "lily-valley") {
+      gameStatus.textContent = `A lovely ${flowerLabels[flower]}. Keep looking for Stargazers and lilies of the valley. Progress: ${found.stargazer}/5 Stargazers and ${found["lily-valley"]}/5 lilies of the valley.`;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        pot.animate([{ transform: "scale(1)" }, { transform: "scale(.9)" }, { transform: "scale(1)" }], { duration: 220 });
+      }
       return;
     }
 
-    pot.classList.add("grown");
-    const flower = pot.dataset.flower;
+    pot.classList.add("found");
+    pot.setAttribute("aria-pressed", "true");
+    pot.setAttribute("aria-label", `Found ${flowerLabels[flower]}`);
     found[flower] += 1;
     stargazerCount.textContent = `${Math.min(found.stargazer, 5)}/5`;
     valleyCount.textContent = `${Math.min(found["lily-valley"], 5)}/5`;
     gameStatus.textContent = `Stargazer ${Math.min(found.stargazer, 5)}/5 · Lily of the valley ${Math.min(found["lily-valley"], 5)}/5`;
-    burstAt(pot, flower === "stargazer" ? "✺" : "❀");
+    burstAt(pot, flower === "stargazer" ? "\u2738" : "\u2740");
 
-    if (found.stargazer >= 5 && found["lily-valley"] >= 5) {
+    if (!bouquetShown && found.stargazer >= 5 && found["lily-valley"] >= 5) {
+      bouquetShown = true;
       gameStatus.textContent = "5 / 5 Stargazer lilies and 5 / 5 lily of the valley found — your garden is complete ♡";
       setTimeout(() => bouquetMessage.classList.add("show"), 550);
       setTimeout(() => {
         bouquetMessage.classList.remove("show");
-        bouquetPopup.hidden = false;
-        document.body.style.overflow = "hidden";
+        showDialog(bouquetPopup, bouquetPopup.querySelector(".bouquet-popup-close"));
       }, 2200);
     }
   });
 });
 
-document.querySelector(".bouquet-popup-close").addEventListener("click", () => {
-  bouquetPopup.hidden = true;
-  document.body.style.overflow = "";
-});
-document.querySelector(".bouquet-popup-backdrop").addEventListener("click", () => {
-  bouquetPopup.hidden = true;
-  document.body.style.overflow = "";
-});
+document.querySelector(".bouquet-popup-close").addEventListener("click", () => hideDialog(bouquetPopup));
+document.querySelector(".bouquet-popup-backdrop").addEventListener("click", () => hideDialog(bouquetPopup));
 
 const meterButton = document.querySelector("#meterButton");
 const meterFill = document.querySelector(".meter-fill");
@@ -144,14 +196,14 @@ mainSomeoneElse.addEventListener("click", () => {
 });
 
 const generatedReasons = [
-  "The way you work toward your goals, and still somehow remain warm enough to make other people feel safe.",
-  "How a normal day becomes a favorite memory simply because you are part of it.",
-  "The tiny habits I notice because apparently I pay entirely too much attention to you.",
-  "Your laugh, especially the one that appears when you are trying not to laugh.",
-  "How easily you can look focused and beautiful at the same time, which feels unfair.",
-  "The way 'Epal' is somehow both an argument and an entire love language with us.",
-  "Two LPTs, one very lucky guy, and a relationship I am not taking for granted.",
-  "Your smile is doing suspicious things to my composure."
+  "Cute and friendly pa lang, nahulog na ako. Yung maldita side mo, bonus plot twist na lang.",
+  "Your sipag and talino got you through the LPT. Proud na proud ako sa'yo, Teacher Baby.",
+  "You remember the little things, and I want to get better at appreciating every one.",
+  "Your lambing can erase my whole 'huwag ko na lang ituloy' speech in seconds.",
+  "You are my Baby, asawa, best friend, and soulmate, all in one wonderfully ikaw person.",
+  "Your baliw-baliw moments make our story even more ours.",
+  "Even after a tampuhan, ikaw pa rin ang gusto kong kausapin at piliin.",
+  "Ang cute mo pa rin kahit mabilis kang mairita. Paano ako lalaban diyan?"
 ];
 const generateReasonButton = document.querySelector("#generateReason");
 const generatedReason = document.querySelector("#generatedReason");
@@ -172,13 +224,6 @@ document.querySelectorAll(".coupon").forEach((coupon) => {
     coupon.querySelector("small").textContent = redeemed ? "Redeemed ♡" : "Tap to redeem";
     document.querySelector(".coupon-result").textContent = redeemed ? coupon.dataset.coupon : "Coupon returned to the drawer.";
     if (redeemed) burstAt(coupon, "✿");
-  });
-});
-
-document.querySelectorAll(".petal-picker button").forEach((petal) => {
-  petal.addEventListener("click", () => {
-    document.querySelector(".petal-result").textContent = petal.dataset.reason;
-    burstAt(petal, "♡");
   });
 });
 
@@ -251,14 +296,14 @@ secretCard.addEventListener("click", () => {
 });
 
 const complimentCards = [
-  "I should warn you: you are occupying more than your fair share of my thoughts.",
-  "If being charming around you is a crime, please expect me to keep committing the offense.",
-  "You have really ruined other people's pictures for me—none of them are as nice to look at as you.",
-  "I like you in that dangerous, 'save me a seat everywhere' kind of way.",
-  "Your smile is doing suspicious things to my composure.",
-  "I think the universe had very good taste the day it made you.",
-  "I would like to be the reason your next day is slightly more difficult to stop thinking about.",
-  "Okay, Evangie, please keep being effortlessly lovely. The rest of us need witnesses."
+  "I fell for the cute and friendly girl at work. I stayed for the whole maldita, lambing, baliw-baliw Evangie package.",
+  "Teacher Baby, your LPT pass made me so proud. Your sipag and talino deserve all the celebration.",
+  "I know you remember so many little things for me. I want to remember to thank you for them, too.",
+  "My favorite roles of yours: Baby, asawa, best friend, soulmate, and part-time nanay ko.",
+  "Your lambing is dangerously effective against all my dramatic plans to give up.",
+  "Even when you are mabilis mairita, you are still my favorite person to come home to.",
+  "You make ordinary workdays, silly arguments, and quiet moments feel like our story.",
+  "Mahal na mahal kita, Evangie. No plot twist could make me love you less."
 ];
 const drawCardButton = document.querySelector("#drawCard");
 const loveCard = document.querySelector(".love-card");
@@ -288,9 +333,7 @@ const letterBackdrop = document.querySelector(".letter-modal-backdrop");
 let cabinetOpened = false;
 
 function closeBabyLetter() {
-  letterModal.hidden = true;
-  document.body.style.overflow = "";
-  cabinetButton.focus();
+  hideDialog(letterModal);
 }
 
 cabinetButton.addEventListener("click", () => {
@@ -321,25 +364,19 @@ document.querySelectorAll(".cabinet-item").forEach((item) => {
     cabinetPhoto.src = item.dataset.photo;
     cabinetPhoto.alt = item.dataset.caption;
     cabinetPhotoCaption.textContent = item.dataset.caption;
-    cabinetPhotoModal.hidden = false;
-    document.body.style.overflow = "hidden";
-    cabinetPhotoClose.focus();
+    showDialog(cabinetPhotoModal, cabinetPhotoClose);
   });
 });
 
 document.querySelector(".target-letter").addEventListener("click", () => {
   if (!cabinetOpened) cabinetButton.click();
   setTimeout(() => {
-    letterModal.hidden = false;
-    document.body.style.overflow = "hidden";
-    letterClose.focus();
+    showDialog(letterModal, letterClose);
   }, cabinetOpened ? 0 : 900);
 });
 
 function closeCabinetPhoto() {
-  cabinetPhotoModal.hidden = true;
-  document.body.style.overflow = "";
-  cabinetButton.focus();
+  hideDialog(cabinetPhotoModal);
 }
 cabinetPhotoClose.addEventListener("click", closeCabinetPhoto);
 cabinetPhotoBackdrop.addEventListener("click", closeCabinetPhoto);
@@ -347,8 +384,24 @@ cabinetPhotoBackdrop.addEventListener("click", closeCabinetPhoto);
 letterClose.addEventListener("click", closeBabyLetter);
 letterBackdrop.addEventListener("click", closeBabyLetter);
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !letterModal.hidden) closeBabyLetter();
-  if (event.key === "Escape" && !cabinetPhotoModal.hidden) closeCabinetPhoto();
+  const openDialog = [bouquetPopup, cabinetPhotoModal, letterModal].find((dialog) => !dialog.hidden);
+  if (!openDialog) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    if (openDialog === bouquetPopup) hideDialog(bouquetPopup);
+    else if (openDialog === cabinetPhotoModal) closeCabinetPhoto();
+    else closeBabyLetter();
+    return;
+  }
+  if (event.key === "Tab") {
+    const focusable = [...openDialog.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    else if (!openDialog.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+  }
 });
 
 const revealObserver = new IntersectionObserver((entries) => {

@@ -41,6 +41,8 @@
       <nav class="top-nav" aria-label="Main navigation">
         <span>ZALDREX & EVANGIE'S LITTLE GARDEN</span>
         <div class="nav-actions">
+          <a href="#gardenGame">Find flowers</a>
+          <a href="#memories">Our memories</a>
           <button class="mood-toggle" type="button" aria-pressed="false" aria-label="Change garden mood">☾ Night garden</button>
           <a href="#letter">Open the letter</a>
         </div>
@@ -108,50 +110,20 @@
     <section class="garden-game" id="gardenGame">
       <div>
         <p class="eyebrow">A tiny game for Evangie</p>
-        <h2>Grow a garden of reasons.</h2>
-        <p>Find 5 Stargazer lilies and 5 lily of the valley among the garden.</p>
+        <h2>Find your favorite flower.</h2>
+        <p>A garden full of blooms is waiting. Find 5 Stargazer lilies and 5 lilies of the valley.</p>
       </div>
-      <div class="garden-find-bar" aria-label="Find targets">
+      <div class="garden-find-bar" role="group" aria-label="Flowers to find and progress">
         <div><span class="find-icon stargazer-icon">✺</span><strong>Stargazer</strong><b class="stargazer-count">0/5</b></div>
         <div><span class="find-icon valley-icon">❀</span><strong>Lily of the valley</strong><b class="valley-count">0/5</b></div>
       </div>
-      <div class="garden-scene" aria-label="Garden flower finding game">
+      <div class="garden-scene" role="group" aria-label="Mixed garden flower search">
+        <div class="garden-plots" role="group" aria-label="Choose flowers to search"></div>
         <div class="garden-sky"></div>
         <div class="garden-hill hill-back"></div>
         <div class="garden-hill hill-front"></div>
         <div class="garden-trees" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="garden-path" aria-hidden="true"></div>
-
-        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:8%;--y:69%;">
-          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:18%;--y:58%;">
-          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:31%;--y:74%;">
-          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:43%;--y:55%;">
-          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:55%;--y:69%;">
-          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:68%;--y:58%;">
-          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:80%;--y:74%;">
-          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:91%;--y:61%;">
-          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot lily-valley" type="button" data-flower="lily-valley" aria-label="Find lily of the valley" style="--x:24%;--y:76%;">
-          <span class="flower-stem"></span><i class="valley-bloom b1"></i><i class="valley-bloom b2"></i><i class="valley-bloom b3"></i><i class="valley-bloom b4"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
-        <button class="garden-flower pot stargazer" type="button" data-flower="stargazer" aria-label="Find Stargazer lily" style="--x:73%;--y:79%;">
-          <span class="flower-stem"></span><i class="petal p1"></i><i class="petal p2"></i><i class="petal p3"></i><i class="petal p4"></i><i class="petal p5"></i><i class="petal p6"></i><i class="leaf left"></i><i class="leaf right"></i>
-        </button>
 
         <div class="decorative-blooms" aria-hidden="true">
           <i class="daisy d1"></i><i class="daisy d2"></i><i class="daisy d3"></i><i class="daisy d4"></i><i class="daisy d5"></i><i class="daisy d6"></i><i class="daisy d7"></i><i class="daisy d8"></i>
@@ -223,6 +195,124 @@
       </div>
     </div>
 
+    <div class="cabinet-photo-modal" role="dialog" aria-modal="true" aria-labelledby="cabinetPhotoCaption" hidden>
+      <div class="cabinet-photo-backdrop"></div>
+      <figure>
+        <button class="cabinet-photo-close" type="button" aria-label="Close photo">×</button>
+        <img src="" alt="">
+        <figcaption id="cabinetPhotoCaption"></figcaption>
+      </figure>
+    </div>
+
+    <section class="letter-section" id="letter">
+      <div class="section-heading">
+        <p>01 / A note for you</p>
+        <h2>A letter, kept here.</h2>
+      </div>
+
+      <div class="letter-wrap">
+        <article class="letter">
+          <div class="letter-date">A little something for <span>Evangie, my favorite person</span></div>
+          <p>My dearest Evangie, my chubbyjie, my Baby,</p>
+          <p>We already knew each other before work put us in the same place. Then I got to know you better: cute, friendly, and easy to notice. Akala ko ganun ka lang. Maldita pala, mabilis mairita, at may pa-makit na kamay daw. Hehe. That little plot twist only made you more ikaw.</p>
+          <p>Unti-unti nabuo yung story natin, with all our lambingan and tampuhan. May mga araw na naiisip kong huwag na lang ituloy, pero nadadali ako ng kacutan at lambing mo, tapos bumibigay na naman ako. Kahit hindi laging madali, ikaw pa rin yung gusto kong kausapin, intindihin, at piliin ulit.</p>
+          <p>Masipag ka, matalino, at maalalahanin in ways I sometimes forget to say out loud. You passed the LPT this year, Teacher Baby, and sobrang proud ako sa'yo. Pinaghirapan mo 'yan, and you deserve to celebrate every bit of it.</p>
+          <p>Thank you for being my Baby, asawa, best friend, soulmate, and minsan parang nanay ko rin. I know I take your thoughtfulness for granted sometimes. I want to notice it more, appreciate you better, and keep learning how to love you well. Your kakaiba and baliw-baliw moments are part of the person I adore.</p>
+          <p>You are my first love and my favorite person. Kahit ilang Epal, lambing, at tampuhan pa ang mapunta sa story natin, I am grateful that it is our story.</p>
+          <p>I hope this feels like a tiny pocket of us: warm, a little silly, honest, and full of the things I never want to take for granted.</p>
+          <p class="signed">Always, admiring you<br><span>♡</span></p>
+        </article>
+        <div class="pressed-flower" aria-hidden="true">
+          <span class="stem"></span>
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+
+<section class="scrapbook" id="memories">
+      <div class="section-heading">
+        <p>02 / The scrapbook</p>
+        <h2>Little proof that we happened.</h2>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo photo-one">
+          <div class="photo-placeholder"><img src="assets/1207b954-b492-4101-9032-51368ed52481.jpg" loading="lazy" decoding="async" alt="Zaldrex kisses Evangie's cheek beneath warm lantern lights"></div>
+          <figcaption>lantern lights, and you close by</figcaption>
+        </figure>
+        <figure class="photo photo-two photo-landscape">
+          <div class="photo-placeholder"><img src="assets/2256113f-3c84-4f4d-bd06-94317ec2de36.jpg" loading="lazy" decoding="async" alt="The two of you sharing a close moment at sunset"></div>
+          <figcaption>the sky showed off for our selfie</figcaption>
+        </figure>
+        <figure class="photo photo-three">
+          <div class="photo-placeholder"><img src="assets/728a52a1-4860-43bd-b58e-dca01c988de4.jpg" loading="lazy" decoding="async" alt="The two of you sharing coffee and a cafe meal"></div>
+          <figcaption>coffee, pancakes, and my favorite company</figcaption>
+        </figure>
+        <figure class="photo photo-four photo-landscape">
+          <div class="photo-placeholder"><img src="assets/346521b9-9fe5-4783-b16e-6fabfee7b0e9.jpg" loading="lazy" decoding="async" alt="A sweet kiss across the dinner table"></div>
+          <figcaption>dinner can wait a second</figcaption>
+        </figure>
+        <figure class="photo photo-five">
+          <div class="photo-placeholder"><img src="assets/7db28bd3-0896-4cf0-9698-7a2cc3d44c33.jpg" loading="lazy" decoding="async" alt="The two of you dressed up together for a playful photo"></div>
+          <figcaption>my beautiful little plot twist</figcaption>
+        </figure>
+        <figure class="photo photo-six photo-landscape">
+          <div class="photo-placeholder"><img src="assets/f9308b5b-78a6-4800-b280-b86ba719168e.jpg" loading="lazy" decoding="async" alt="A close and silly restaurant selfie together"></div>
+          <figcaption>one more selfie I keep coming back to</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="timeline-section">
+      <div class="section-heading">
+        <p>03 / Along the way</p>
+        <h2>The moments I keep.</h2>
+      </div>
+      <ol class="timeline">
+        <li><time>Before the first shift</time><div><h3>We already knew</h3><p>We knew of each other before work brought us into the same story. Then I got to know the cute, friendly girl who could brighten an ordinary day.</p></div></li>
+        <li><time>Then came the plot twist</time><div><h3>Cute... and maldita pala</h3><p>I thought you were just cute and friendly. Turns out my Baby is a little maldita, quick to get annoyed, and may pagka-mapanakit daw. Hehe. Somehow, I only fell harder.</p></div></li>
+        <li><time>Our little adventures</time><div><h3>Café dates & laughs</h3><p>The ordinary afternoons that became my favorite memories.</p></div></li>
+        <li><time>Through every tampuhan</time><div><h3>Your lambing wins</h3><p>May mga away, and I sometimes thought maybe I should stop. Then you would be cute or lambing again, and all my big plans would disappear. Ikaw pa rin.</p></div></li>
+        <li><time>This year</time><div><h3>Our newest proud moment</h3><p>You passed the LPT! Your sipag and talino got you here, and I am so proud of you, Teacher Baby.</p></div></li>
+        <li><time>Every day after</time><div><h3>My whole favorite person</h3><p>Baby, asawa, best friend, soulmate, and sometimes our very responsible nanay. You remember the little things, bring your wonderfully baliw-baliw self, and make life feel like ours.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="letter-cabinet-section">
+      <div class="section-heading">
+        <p>A letter I kept for you</p>
+        <h2>Find it in the cabinet.</h2>
+      </div>
+
+      <button class="cabinet-open-button" type="button" aria-controls="loveLetterCabinet" aria-expanded="false">Open the cabinet</button>
+
+      <div class="cabinet-stage" id="loveLetterCabinet">
+        <div class="cabinet-status" aria-live="polite">One cabinet. Many letters. One special one for Baby.</div>
+        <div class="cabinet">
+          <div class="cabinet-top">
+            <span class="cabinet-door door-left"><i></i></span>
+            <span class="cabinet-door door-right"><i></i></span>
+          </div>
+<div class="cabinet-shelves">
+            <div class="shelf">
+              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/0d86d8ae-fd56-47e4-b3b5-f2e929ddc263.jpg" data-caption="A quiet, close little moment">LOVE</button>
+              <button class="stored-letter letter-cream cabinet-item" type="button" data-photo="assets/4c3885e1-14e6-42e1-b96f-b7d1893c336b.jpg" data-caption="My pretty Baby at the cafe">BABY</button>
+              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/874b830c-a6b9-4ade-9727-0f13f8e956f4.jpg" data-caption="Our dress-up day together">DATE</button>
+            </div>
+            <div class="shelf">
+              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/fcb7028a-db06-463f-a774-3df3c0bb833b.jpg" data-caption="A kiss when you were not looking">EPAL</button>
+              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/fb894ff1-3371-4a80-82ee-459049ea8818.jpg" data-caption="Matching robes and matching smiles">US</button>
+              <button class="stored-letter target-letter" type="button">FOR EVANGELINE</button>
+            </div>
+            <div class="shelf">
+              <button class="stored-letter letter-cream cabinet-item" type="button" data-photo="assets/92f4882c-f432-4983-832d-0abfd520c3c9.jpg" data-caption="My little queen, all dressed up">QUEEN</button>
+              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/96c38f9b-8453-4ea9-9979-76c3e252d5fd.jpg" data-caption="Our very serious photo booth faces">SILLY</button>
+              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/a6c670d8-cca1-4e93-ba26-a84dd404403f.jpg" data-caption="Ramen and a date with Baby">RAMEN</button>
+            </div>
+          </div>          <div class="cabinet-base"></div>
+        </div>
+        <div class="search-beam" aria-hidden="true"></div>
+      </div>
+    </section>
+
     <section class="surprise-room">
       <div class="surprise-heading">
         <p class="eyebrow">Three tiny mysteries</p>
@@ -236,13 +326,13 @@
           <strong>Open me</strong>
           <small>A tiny promise</small>
         </button>
-        <button class="surprise-box" type="button" data-surprise="Official notice: your smile has been selected as my favorite view, with or without a camera nearby.">
+        <button class="surprise-box" type="button" data-surprise="Teacher Baby, LPT passer, and still the cutest person I know. I am so proud of you, mahal.">
           <span class="box-number">No. 02</span>
           <span class="gift">✿</span>
           <strong>Open me</strong>
-          <small>A suspicious compliment</small>
+          <small>A little celebration</small>
         </button>
-        <button class="surprise-box" type="button" data-surprise="If my life were a photo album, I would keep adding pages after you left the frame.">
+        <button class="surprise-box" type="button" data-surprise="For every tampuhan, there is still the girl I choose: my Baby, best friend, asawa, and soulmate. Lambing is a powerful superpower, ha.">
           <span class="box-number">No. 03</span>
           <span class="gift">✦</span>
           <strong>Open me</strong>
@@ -266,136 +356,12 @@
       </div>
     </section>
 
-    <section class="letter-cabinet-section">
-      <div class="section-heading">
-        <p>A letter I kept for you</p>
-        <h2>Find it in the cabinet.</h2>
-      </div>
-
-      <button class="cabinet-open-button" type="button" aria-controls="loveLetterCabinet" aria-expanded="false">Open the cabinet</button>
-
-      <div class="cabinet-stage" id="loveLetterCabinet">
-        <div class="cabinet-status" aria-live="polite">One cabinet. Many letters. One special one for Baby.</div>
-        <div class="cabinet" aria-hidden="true">
-          <div class="cabinet-top">
-            <span class="cabinet-door door-left"><i></i></span>
-            <span class="cabinet-door door-right"><i></i></span>
-          </div>
-          <div class="cabinet-shelves">
-            <div class="shelf">
-              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/1207b954-b492-4101-9032-51368ed52481.jpg" data-caption="A moment I keep close">♡</button>
-              <button class="stored-letter letter-cream cabinet-item" type="button" data-photo="assets/728a52a1-4860-43bd-b58e-dca01c988de4.jpg" data-caption="Our little café day">✿</button>
-              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/874b830c-a6b9-4ade-9727-0f13f8e956f4.jpg" data-caption="A favorite day together">BABY</button>
-            </div>
-            <div class="shelf">
-              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/2256113f-3c84-4f4d-bd06-94317ec2de36.jpg" data-caption="The sunset felt like us">LOVE</button>
-              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/53eda5cc-a608-4498-a764-acee1b1689d8.jpg" data-caption="One of our silly selfies">EPAL</button>
-              <button class="stored-letter target-letter" type="button">FOR EVANGELINE</button>
-            </div>
-            <div class="shelf">
-              <button class="stored-letter letter-cream cabinet-item" type="button" data-photo="assets/92f4882c-f432-4983-832d-0abfd520c3c9.jpg" data-caption="Evangeline, my little queen">CHUBBYJIE</button>
-              <button class="stored-letter letter-pink cabinet-item" type="button" data-photo="assets/96c38f9b-8453-4ea9-9979-76c3e252d5fd.jpg" data-caption="Us being wonderfully unserious">1ST LOVE</button>
-              <button class="stored-letter letter-blue cabinet-item" type="button" data-photo="assets/a6c670d8-cca1-4e93-ba26-a84dd404403f.jpg" data-caption="One more memory">♡</button>
-            </div>
-          </div>
-          <div class="cabinet-base"></div>
-        </div>
-        <div class="search-beam" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <div class="cabinet-photo-modal" role="dialog" aria-modal="true" aria-labelledby="cabinetPhotoCaption" hidden>
-      <div class="cabinet-photo-backdrop"></div>
-      <figure>
-        <button class="cabinet-photo-close" type="button" aria-label="Close photo">×</button>
-        <img src="" alt="">
-        <figcaption id="cabinetPhotoCaption"></figcaption>
-      </figure>
-    </div>
-
-    <section class="letter-section" id="letter">
-      <div class="section-heading">
-        <p>01 / A note for you</p>
-        <h2>A letter, kept here.</h2>
-      </div>
-
-      <div class="letter-wrap">
-        <article class="letter">
-          <div class="letter-date">A little something for <span>Evangie, my favorite person</span></div>
-          <p>My dearest Evangie, my chubbyjie, my Baby,</p>
-          <p>I made this little corner of the internet because some feelings deserve more than an ordinary text in the middle of an ordinary day.</p>
-          <p>You have a suspicious talent for making me smile when I wasn't planning to. Ordinary moments feel softer with you in them — a walk, a quiet evening, even the errands that would otherwise be completely forgettable. We tease, call each other Epal, laugh our way through “Epal mo” and “Tabi Epal,” and somehow even the silly parts feel like home.</p>
-          <p>You are my first love, and to me you are the most beautiful girl in the world.</p>
-          <p>I hope this feels like a tiny pocket of us: warm, a little silly, and full of the moments I never want to lose.</p>
-          <p class="signed">Always, admiring you<br><span>♡</span></p>
-        </article>
-        <div class="pressed-flower" aria-hidden="true">
-          <span class="stem"></span>
-          <i></i><i></i><i></i><i></i><i></i>
-        </div>
-      </div>
-    </section>
-
-    <section class="scrapbook">
-      <div class="section-heading">
-        <p>02 / The scrapbook</p>
-        <h2>Little proof that we happened.</h2>
-      </div>
-
-      <div class="photo-grid">
-        <figure class="photo photo-one">
-          <div class="photo-placeholder">
-            <img src="assets/1207b954-b492-4101-9032-51368ed52481.jpg" alt="A favorite moment together">
-          </div>
-          <figcaption>a moment I keep close</figcaption>
-        </figure>
-        <figure class="photo photo-two">
-          <div class="photo-placeholder">
-            <img src="assets/728a52a1-4860-43bd-b58e-dca01c988de4.jpg" alt="A favorite café memory">
-          </div>
-          <figcaption>one of our little café days</figcaption>
-        </figure>
-        <figure class="photo photo-three">
-          <div class="photo-placeholder">
-            <img src="assets/874b830c-a6b9-4ade-9727-0f13f8e956f4.jpg" alt="A lovely day together">
-          </div>
-          <figcaption>unfairly cute, honestly</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="timeline-section">
-      <div class="section-heading">
-        <p>03 / Along the way</p>
-        <h2>The moments I keep.</h2>
-      </div>
-      <ol class="timeline">
-        <li><time>Once upon a time</time><div><h3>The hello</h3><p>The moment my first-love story quietly began.</p></div></li>
-        <li><time>A favorite chapter</time><div><h3>The day I knew</h3><p>When you stopped feeling like a person I met and started feeling like home.</p></div></li>
-        <li><time>Our little adventures</time><div><h3>Café dates & laughs</h3><p>The ordinary afternoons that became my favorite memories.</p></div></li>
-        <li><time>Today</time><div><h3>Still choosing you</h3><p>Every little Epal moment, every apology, every reminder that it's you.</p></div></li>
-        <li><time>Someday</time><div><h3>Everything ahead</h3><p>More years, more stories, more ordinary days made golden together.</p></div></li>
-      </ol>
-    </section>
-
     <section class="extras-section">
       <div class="extras-heading">
         <p class="eyebrow">Little things for us</p>
         <h2>For every kind of day.</h2>
       </div>
       <div class="extras-grid">
-        <article class="extra-card reasons-petal">
-          <p class="eyebrow">Pick a petal</p>
-          <h3>Why I love you</h3>
-          <div class="petal-picker" aria-label="Pick a reason petal">
-            <button type="button" data-reason="DAHIL IKAW AY EPAL">♡</button>
-            <button type="button" data-reason="WALA NG RASON RASON PA">♡</button>
-            <button type="button" data-reason="IKAW LANG KASI ANG BABY KO">♡</button>
-            <button type="button" data-reason="DAHIL ANG CUTE CUTE NG BABY KO">♡</button>
-          </div>
-          <p class="petal-result" aria-live="polite">Pick a petal.</p>
-        </article>
-
         <article class="extra-card countdown-card">
           <p class="eyebrow">Counting every moment</p>
           <h3>Until our anniversary</h3>
@@ -492,10 +458,10 @@
         <h2>What I adore about you.</h2>
       </div>
       <div class="reason-list">
-        <button class="reason" type="button"><span>01</span><div class="reason-copy"><strong>The way you laugh</strong><small>It has an excellent record of fixing otherwise ordinary moments.</small></div><i>+</i></button>
-        <button class="reason" type="button"><span>02</span><div class="reason-copy"><strong>How kind your heart is</strong><small>The gentleness you carry says more about you than you probably realize.</small></div><i>+</i></button>
-        <button class="reason" type="button"><span>03</span><div class="reason-copy"><strong>Your wonderfully strange stories</strong><small>Please never shorten them for the sake of time. I could listen for hours.</small></div><i>+</i></button>
-        <button class="reason" type="button"><span>04</span><div class="reason-copy"><strong>The way you make ordinary days feel golden</strong><small>Even a quiet afternoon becomes a memory with you in it.</small></div><i>+</i></button>
+        <button class="reason" type="button"><span>01</span><div class="reason-copy"><strong>Your cute and friendly first impression</strong><small>Work gave me the chance to see you more often, and I kept finding new reasons to like you.</small></div><i>+</i></button>
+        <button class="reason" type="button"><span>02</span><div class="reason-copy"><strong>Your sipag and talino</strong><small>You worked hard for your LPT pass. I am so proud of my smart, hardworking Teacher Baby.</small></div><i>+</i></button>
+        <button class="reason" type="button"><span>03</span><div class="reason-copy"><strong>The way you remember little things</strong><small>You look after the people you love. I want to notice that care and never take it for granted.</small></div><i>+</i></button>
+        <button class="reason" type="button"><span>04</span><div class="reason-copy"><strong>Your maldita, baliw-baliw charm</strong><small>Even when you are quick to get annoyed, your lambing and kacutan still undo me.</small></div><i>+</i></button>
       </div>
     </section>
 
@@ -586,10 +552,11 @@
       <p class="baby-letter-kicker">A letter found for Baby</p>
       <h2 id="babyLetterTitle">Hello baby,</h2>
       <div class="baby-letter-body">
-        <p>Una sa lahat, I love you so much—and hindi ko pagsasawaang sabihin 'yan kahit ilang beses pa tayong magtampuhan. Alam kong madalas tayong magkatampuhan, at minsan lumalala pa lalo na kapag nananahimik na lang ako dahil hindi ko agad alam paano ayusin nang hindi tayo nasasaktan pareho. Pero gusto ko lang talagang malaman mo, walang halong duda, na ikaw lang. Ikaw lang ang babaeng minahal ko noon, mahal ko ngayon, at pipiliin kong mahalin nang buong-buo sa mga darating pang taon.</p>
-        <p>Gusto kitang makasama araw-araw—hindi lang sa mga madaling araw, kundi pati sa mga pagod, magulo, at ordinaryong sandali. Gusto kong hawakan lagi ang kamay mo, maramdaman ka sa tabi ko, at yakapin ka nang mahigpit kapag pareho na tayong pagod sa mundo. Ikaw 'yung babaeng gusto kong pakasalan balang araw, 'yung uuwi ako sa'yo at alam kong dito na ako magtatagal.</p>
-        <p>Kahit na minsan—okay sige, madalas hehe—hindi kita maintindihan, at kahit may mga pagkakataon na pareho tayong sumusobra sa salita o sa emosyon, ikaw at ikaw pa rin ang inaalala ko. Kahit galit tayo o tahimik ang usapan, sa isip ko ikaw pa rin ang hinahanap ko.</p>
-        <p>Pasensya na, baby, kung napapaaway pa kita minsan at kung may mga bagay akong nagagawa o nasasabi na nakakasakit sa'yo. Hindi ko intensyon 'yon, at pinagsisihan ko agad. Sana hindi magsawa, at sana bati na tayo palagi ha? Kasi kahit anong mangyari, ikaw pa rin ang gusto kong lambingin sa dulo ng araw.</p>
+        <p>Una sa lahat, I love you so much. We already knew each other before work brought us closer, but getting to see your cute and friendly side every day is when my feelings really started growing. Hindi ko alam noon na may pagka-maldita ka pala, mabilis mairita, at may sariling talent sa pang-aasar. Hehe. I love all those sides of you too.</p>
+        <p>Unti-unti nabuo ang story natin. Hindi puro kilig: may tampuhan, may away, at may moments na iniisip kong huwag na lang ituloy. Pero isang lambing mo lang, or one look at your cute face, and ayun, bumibigay na naman ako. I still choose you through the messy moments, and I want to keep getting better at listening, understanding, and making things right with you.</p>
+        <p>Baby, I am so proud of you for passing the LPT this year. Alam kong masipag at matalino ka, and you worked for this. You are also so maalalahanin. Sometimes I take that for granted, and I am sorry. I want to notice the small ways you care and thank you properly.</p>
+        <p>You are my Baby, asawa, best friend, soulmate, and sometimes parang nanay ko na rin. You are caring, quick to laugh, quick to get annoyed, and wonderfully baliw-baliw in a way that is completely yours. I love the whole Evangie package.</p>
+        <p>Kahit ilang tampuhan pa ang dumaan, ikaw pa rin yung gusto kong lambingin sa dulo ng araw. Mahal na mahal kita, Teacher Baby ko. Always, and in all our next chapters.</p>
       </div>
       <p class="baby-letter-signature">— Zaldrex</p>
     </article>
